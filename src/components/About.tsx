@@ -1,65 +1,115 @@
+const highlights = [
+  'Expert team with a proven track record',
+  'Customized solutions for every client',
+  'Commitment to excellence and innovation',
+  'Transparent communication and reporting',
+];
+
+const stats = [
+  { value: '500+', label: 'Projects Completed', color: '#a5b4fc' },
+  { value: '12+', label: 'Years of Experience', color: '#c4b5fd' },
+  { value: '50+', label: 'Team Members', color: '#67e8f9' },
+];
+
 export default function About() {
   return (
-    <section id="about" className="py-20 sm:py-32 px-4 bg-gradient-to-b from-white to-slate-50">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section id="about" className="relative py-24 sm:py-36 px-4 overflow-hidden">
+      {/* Gradient divider top */}
+      <div className="gradient-divider mb-0" />
+
+      {/* Bg accent */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'linear-gradient(180deg, #050818 0%, #07091a 50%, #050818 100%)',
+        }}
+      />
+      <div
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(139,92,246,0.07) 0%, transparent 70%)',
+        }}
+      />
+
+      <div className="relative max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-2 gap-16 items-center">
+
           {/* Left Content */}
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 border border-blue-200 rounded-full mb-6">
-              <span className="text-sm font-semibold text-blue-700">About Us</span>
-            </div>
+            <div className="section-badge mb-6">About Us</div>
 
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
-              Why Choose Us?
+            <h2 className="text-4xl sm:text-5xl font-extrabold leading-tight tracking-tight mb-6" style={{ color: '#f0f4ff' }}>
+              Why leading businesses{' '}
+              <span className="gradient-text">choose us</span>
             </h2>
 
-            <p className="text-lg text-gray-600 mb-6 leading-relaxed">
-              With over a decade of experience, we've helped hundreds of businesses achieve their goals through innovative solutions and strategic thinking.
+            <p className="text-lg leading-relaxed mb-8" style={{ color: '#8b9dc8' }}>
+              With over a decade of experience, we&apos;ve helped hundreds of businesses achieve their goals through innovative solutions and strategic thinking.
             </p>
 
-            <ul className="space-y-4 mb-8">
-              {[
-                'Expert team with proven track record',
-                'Customized solutions for every client',
-                'Commitment to excellence and innovation',
-                'Transparent communication and reporting',
-              ].map((item, index) => (
-                <li key={index} className="flex items-start gap-3">
-                  <svg className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                  <span className="text-gray-700 font-medium">{item}</span>
+            <ul className="space-y-3 mb-10">
+              {highlights.map((item, index) => (
+                <li key={index} className="flex items-center gap-3.5">
+                  <div
+                    className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0"
+                    style={{ background: 'rgba(99,102,241,0.15)', border: '1px solid rgba(99,102,241,0.3)' }}
+                  >
+                    <svg className="w-3 h-3" fill="none" stroke="#a5b4fc" viewBox="0 0 24 24" strokeWidth={3}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <span style={{ color: '#c9d5f0', fontSize: '0.9375rem', fontWeight: 500 }}>{item}</span>
                 </li>
               ))}
             </ul>
 
-            <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-semibold hover:shadow-lg hover:scale-105 transition-all">
+            <button className="btn-primary text-sm">
               Learn More About Us
             </button>
           </div>
 
-          {/* Right Visual */}
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-100 to-purple-100 rounded-3xl blur-2xl opacity-50" />
-            <div className="relative bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-12 border border-blue-200">
-              <div className="space-y-6">
-                <div className="p-6 bg-white rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
-                  <div className="text-3xl font-bold text-blue-600 mb-2">500+</div>
-                  <p className="text-gray-600">Projects Completed</p>
+          {/* Right: Stats Grid */}
+          <div className="grid grid-cols-1 gap-5">
+            {stats.map((stat, index) => (
+              <div key={index} className="stat-card flex items-center gap-5">
+                <div
+                  className="w-1 h-12 rounded-full flex-shrink-0"
+                  style={{ background: stat.color }}
+                />
+                <div>
+                  <div className="text-4xl font-extrabold leading-none mb-1" style={{ color: stat.color }}>
+                    {stat.value}
+                  </div>
+                  <p className="text-sm" style={{ color: '#8b9dc8' }}>{stat.label}</p>
                 </div>
-                <div className="p-6 bg-white rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
-                  <div className="text-3xl font-bold text-purple-600 mb-2">12+</div>
-                  <p className="text-gray-600">Years of Experience</p>
-                </div>
-                <div className="p-6 bg-white rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow">
-                  <div className="text-3xl font-bold text-pink-600 mb-2">50+</div>
-                  <p className="text-gray-600">Team Members</p>
-                </div>
+              </div>
+            ))}
+
+            {/* Partner logos placeholder */}
+            <div
+              className="rounded-2xl p-6 mt-2"
+              style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}
+            >
+              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#4a5a82' }}>
+                Trusted By
+              </p>
+              <div className="flex items-center gap-6 flex-wrap">
+                {['Acme Corp', 'TechStart', 'GlobalCo', 'InnovateLab'].map((name, i) => (
+                  <span
+                    key={i}
+                    className="text-sm font-bold"
+                    style={{ color: '#4a5a82', letterSpacing: '0.025em' }}
+                  >
+                    {name}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
         </div>
       </div>
+
+      <div className="gradient-divider mt-24" />
     </section>
   );
 }
